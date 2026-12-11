@@ -1,7 +1,7 @@
 {
   "name": "grok-bot-tray",
-  "version": "1.1.21",
-  "description": "System Tray (Minimize to Tray on Close toggle & config) patch & Turkish Localization fix for Grok Desktop (xAI)",
+  "version": "1.2.0",
+  "description": "Single-Icon System Tray (Close-to-Tray toggle integrated into official Grok tray) & smart fallback for Grok Desktop (xAI)",
   "type": "commonjs",
   "main": "patcher/patch.cjs",
   "scripts": {

@@ -1,4 +1,4 @@
-# Grok Bot Tray Restore / Uninstaller
+﻿# Grok Bot Tray Restore / Uninstaller
 # Reverts Grok Bot to 100% factory original state
 
 $isAdmin = ([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)
@@ -54,6 +54,7 @@ foreach ($f in $extra) {
 Write-Host "[4/4] V8 önbelleği temizleniyor..." -ForegroundColor Gray
 if (Test-Path $v8CacheDir) {
     Get-ChildItem $v8CacheDir -Filter "main-core-*" | Remove-Item -Force -ErrorAction SilentlyContinue
+    Get-ChildItem $v8CacheDir -Filter "main-app-*" | Remove-Item -Force -ErrorAction SilentlyContinue
 }
 
 Write-Host ""
