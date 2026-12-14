@@ -7,7 +7,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Platform: Windows](https://img.shields.io/badge/Platform-Windows-0078D6.svg?logo=windows)](https://github.com/foztrk/grok-bot-tray)
 [![Supports: Electron](https://img.shields.io/badge/Engine-Electron%20%2F%20.NET-informational.svg)](https://github.com/foztrk/grok-bot-tray)
-[![Release: v1.2.0](https://img.shields.io/badge/Release-v1.2.0-brightgreen.svg)](https://github.com/foztrk/grok-bot-tray/releases)
+[![Release: v1.2.1](https://img.shields.io/badge/Release-v1.2.1-brightgreen.svg)](https://github.com/foztrk/grok-bot-tray/releases)
 [![Star on GitHub](https://img.shields.io/github/stars/foztrk/grok-bot-tray?style=social)](https://github.com/foztrk/grok-bot-tray)
 
 *A lightweight, native companion (160 KB) and dynamic patcher that adds a configurable system tray toggle and fixes Turkish localization issues for Grok Bot.*
@@ -154,6 +154,9 @@ We would love to submit a direct Pull Request to the official repository if invi
 ---
 
 ### 📝 Changelog / Güncelleme Geçmişi
+* **v1.2.1 (14.12.2026):**
+  - Resmi Grok Bot 14 Aralık güncellemesi (72.2 MB) ile test edildi ve tam uyumluluk doğrulandı.
+  - Yeni çekirdek değişkenleri (`Pencere="b"`, `İzleyici="ID"`) ve resmi `menubar-tray` menüsü (`Tray="y"`, `Menu="$"`) tek simge olarak yamalandı.
 * **v1.2.0 (11.12.2026):**
   - **Tek Simge (Çift İkon Sorununa Kesin Çözüm):** Resmi Grok Bot `v1.11.1` (72.2 MB) sistem tepsisiyle (`menubar-tray`) doğrudan entegre edildi. Çift simge oluşmaz; yalnızca xAI'nin kendi resmi rozetli simgesi görünür.
   - **Resmi Menüye Doğrudan Entegrasyon:** `✔ Kapatılınca Tepsiye Küçült` anahtarı doğrudan Grok Bot'un kendi sağ tık menüsüne (`main-app.cjs`) eklendi.
