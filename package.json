@@ -1,6 +1,6 @@
 {
   "name": "grok-bot-tray",
-  "version": "1.2.1",
+  "version": "1.2.2",
   "description": "Single-Icon System Tray (Close-to-Tray toggle integrated into official Grok tray) & smart fallback for Grok Desktop (xAI)",
   "type": "commonjs",
   "main": "patcher/patch.cjs",
