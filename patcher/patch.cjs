@@ -285,12 +285,12 @@ if (fs.existsSync(mainAppPath)) {
 
   // Idempotent temizlik
   appCode = appCode.replace(/\(global\.__gb_wrapMenu\?\(\(__gb_a\)=>([a-zA-Z0-9_$]+\.Menu\.buildFromTemplate)\(global\.__gb_wrapMenu\(__gb_a\)\)\):\1\)/g, '$1');
-  appCode = appCode.replace(/;global\.__gb_setNativeTrayActive\?\.\((?:true|false)\)/g, '');
+  appCode = appCode.replace(/[;,]global\.__gb_setNativeTrayActive\?\.\((?:true|false)\)/g, '');
 
   const menuRegex = /let ([a-zA-Z0-9_$]+)=([a-zA-Z0-9_$]+)\.Menu\.buildFromTemplate\(([a-zA-Z0-9_$]+)\.map\(([a-zA-Z0-9_$]+)=>([a-zA-Z0-9_$]+)\(([a-zA-Z0-9_$]+),\4\)\)\);/;
   const menuMatch = menuRegex.exec(appCode);
 
-  const trayRegex = /let ([a-zA-Z0-9_$]+)=new ([a-zA-Z0-9_$]+)\.Tray\(([a-zA-Z0-9_$]+)\.brand\)/;
+  const trayRegex = /let ([a-zA-Z0-9_$]+)=(?:new [a-zA-Z0-9_$]+\.Tray|[a-zA-Z0-9_$]+\.createTray)\(([a-zA-Z0-9_$]+)\.brand\)/;
   const trayMatch = trayRegex.exec(appCode);
 
   if (menuMatch && trayMatch) {
@@ -302,9 +302,9 @@ if (fs.existsSync(mainAppPath)) {
     const trayVar = trayMatch[1];
     appCode = appCode.replace(trayFull, `${trayFull};global.__gb_setNativeTrayActive?.(true)`);
 
-    const disposeRegex = new RegExp(`(dispose\\(\\)\\{[\\s\\S]{0,160}${trayVar}\\.destroy\\(\\))(\\})`);
+    const disposeRegex = new RegExp(`(dispose\\(\\)\\{[\\s\\S]{0,240}${trayVar}\\.destroy\\(\\))`);
     if (disposeRegex.test(appCode)) {
-      appCode = appCode.replace(disposeRegex, '$1;global.__gb_setNativeTrayActive?.(false)$2');
+      appCode = appCode.replace(disposeRegex, '$1,global.__gb_setNativeTrayActive?.(false)');
     }
 
     fs.writeFileSync(mainAppPath, appCode, 'utf8');
